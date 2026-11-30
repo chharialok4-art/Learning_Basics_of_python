@@ -33,3 +33,16 @@ data = [
 ]
 df = pd.DataFrame(data)
 print(df)
+print("----------------Make Index and remove from normal column list and --------------------------")
+print("----------------------and make normal column again -------------------------------------")
+df = pd.DataFrame({
+    "Employee_ID": [101, 102, 103],
+    "Name": ["Aman", "Alok", "Neeraj"],
+    "Salary": [30000, 40000, 45000]
+})
+df = df.set_index("Employee_ID")
+print(df)
+print(df.index)
+print(df.columns)
+df = df.reset_index()
+print(df)
