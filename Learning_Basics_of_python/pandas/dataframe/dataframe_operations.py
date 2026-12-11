@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 employee_data = {
     "Name": ["Rahul", "Priya", "Amit", "Neha", "Karan"],
     "Age": [25, 29, 35, 27, 31],
@@ -8,6 +9,8 @@ employee_data = {
 emply_dataframe=pd.DataFrame(employee_data)
 print("-------------------------------Greater smaller---------------------------------------------------")
 print(emply_dataframe[emply_dataframe["Age"]>=29])
+print("-------------------------------Multiple Conditions---------------------------------------------------")
+print(emply_dataframe[(emply_dataframe["Age"] > 25) & (emply_dataframe["Salary"]>40000)])
 print("-------------------------------Max---------------------------------------------------")
 print(emply_dataframe["Salary"].max())
 print("-------------------------------Index Operation---------------------------------------------------")
@@ -39,3 +42,19 @@ print("-------------------------------Info--------------------------------------
 print(emply_dataframe.info())
 print("-------------------------------Describe------------------------------------------")
 print(emply_dataframe.describe())
+print("--------------------------------sort with notna------------------------------------------------------")
+mask = emply_dataframe["Salary"].notna()
+result = (emply_dataframe.loc[mask, ["Name", "Salary"]].sort_values(by="Salary", ascending=False))
+print(result)
+print("---------------------------------number of unique Department------------------------------------------------------------")
+total_department = emply_dataframe["Department"].nunique()
+print(total_department)
+print("-------------------set index Name column--------------------------------")
+emply_dataframe.set_index("Name",inplace=True)
+print(emply_dataframe.loc["Neha"])
+print("--------------------------Salary hike 10 percent---------------------------------------")
+emply_dataframe.loc[emply_dataframe["Department"]=="HR","Salary"] *= 1.10 
+print("-----------------------------Change HR to Human resource using LOC------------------------------------------------------")
+emply_dataframe.loc[emply_dataframe["Department"]=="HR","Department"] = "Human Resource"
+print("-----------------------------count number of employee in each department------------------------------------------------------")
+print(emply_dataframe["Department"].value_counts())

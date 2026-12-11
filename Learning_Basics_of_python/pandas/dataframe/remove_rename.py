@@ -17,8 +17,14 @@ employee=employee[cols]
 print(employee)
 print("-------------------------------ReIndexing-----------------------------------------------------")
 employee = employee.reindex(
-    columns=["Salary", "Name", "Department", "Age", "Bonus"]
+    columns=["salary", "name", "department", "age", "bonus"]
 )
+print(employee)
+employee["bonus"]=employee["salary"]*0.10
 print("-------------------------------remove column by position using insert----------------------------------------------------")
-salary = employee.pop("Salary")
-employee.insert(1, "Salary", salary)
+salary = employee.pop("salary")
+employee.insert(1, "salary", salary)
+print(employee)
+print("-------------------Change Department values using  Replace----------------------------------------")
+employee["department"]=employee["department"].replace({"IT":"Information Technology"})
+print(employee)
