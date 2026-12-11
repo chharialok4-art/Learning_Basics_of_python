@@ -7,6 +7,13 @@ employee_data = {
     "Department": ["IT", "HR", "IT", "Finance", "HR"]
 }
 emply_dataframe=pd.DataFrame(employee_data)
+emply_dataframe["Age"] = emply_dataframe["Age"].astype("Int64")
+
+emply_dataframe["Salary"] = emply_dataframe["Salary"].astype("float64")
+
+emply_dataframe["Name"] = emply_dataframe["Name"].astype("string")
+
+emply_dataframe["Department"] = emply_dataframe["Department"].astype("string")
 print("-------------------------------Greater smaller---------------------------------------------------")
 print(emply_dataframe[emply_dataframe["Age"]>=29])
 print("-------------------------------Multiple Conditions---------------------------------------------------")
@@ -58,3 +65,5 @@ print("-----------------------------Change HR to Human resource using LOC-------
 emply_dataframe.loc[emply_dataframe["Department"]=="HR","Department"] = "Human Resource"
 print("-----------------------------count number of employee in each department------------------------------------------------------")
 print(emply_dataframe["Department"].value_counts())
+print("------------------------------total employee in each department and sort count wise--------------------------------------------")
+print(emply_dataframe["Department"].value_counts().sort_values(ascending=True))
