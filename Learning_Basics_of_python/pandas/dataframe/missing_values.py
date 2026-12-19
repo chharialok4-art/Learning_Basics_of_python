@@ -46,3 +46,4 @@ print("-------------------------Count number of employee in each department-----
 print(employee_taskcraft["Department"].value_counts())
 print("----------------------------------Reset Index with removing first index column-----------------------------------------------------------")
 employee_taskcraft.reset_index(inplace=True,drop=True)
+print(employee_taskcraft)
